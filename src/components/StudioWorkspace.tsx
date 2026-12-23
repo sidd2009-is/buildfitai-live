@@ -862,7 +862,7 @@ const [workflowStep,setWorkflowStep]=useState(3); const goStep=(n:number)=>{cons
               type="button"
               onClick={focusChatInput}
               className={sidebarBtnClass(false)}
-              title="Focus Hinglish Chat & Voice"
+              title="Focus chat and voice"
             >
               <MessageSquareText className="w-4 h-4" />
               <span>Chat</span>
@@ -907,7 +907,7 @@ const [workflowStep,setWorkflowStep]=useState(3); const goStep=(n:number)=>{cons
             type="button"
             onClick={() => setHelpOpen(true)}
             className={sidebarBtnClass(helpOpen)}
-            title="Hinglish Commands & Help"
+            title="Chat commands and help"
           >
             <HelpCircle className="w-4 h-4" />
             <span>Help</span>
@@ -1747,12 +1747,12 @@ const [workflowStep,setWorkflowStep]=useState(3); const goStep=(n:number)=>{cons
         </div>
       )}
 
-      {/* Dark Help & Hinglish Commands Modal */}
+      {/* Dark Help & English Commands Modal */}
       {helpOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setHelpOpen(false)}>
           <div className="w-full max-w-md rounded-2xl bg-[#0D131F] border border-white/15 shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
             <div className="h-12 px-4 bg-[#070A0F] border-b border-white/10 flex items-center justify-between">
-              <span className="font-display text-sm font-semibold text-white">Quick Guide &amp; Hinglish Commands</span>
+              <span className="font-display text-sm font-semibold text-white">Quick Guide &amp; English Commands</span>
               <button type="button" onClick={() => setHelpOpen(false)} className="p-1 text-slate-400 hover:text-white cursor-pointer" aria-label="Close help">
                 <X className="w-4 h-4" />
               </button>
@@ -1761,12 +1761,12 @@ const [workflowStep,setWorkflowStep]=useState(3); const goStep=(n:number)=>{cons
               <div>
                 <div className="font-mono text-[10px] uppercase text-teal-400 mb-1.5">Try typing or speaking</div>
                 <ul className="space-y-1 font-mono text-[11px] text-slate-200">
-                  <li>• &quot;kitchen bada karo 2 feet&quot;</li>
-                  <li>• &quot;bedroom 12x10 karo&quot;</li>
-                  <li>• &quot;ek bathroom add karo&quot;</li>
-                  <li>• &quot;main door east side lagao&quot;</li>
-                  <li>• &quot;Jaipur sand colour&quot; / &quot;ghar dikhao&quot;</li>
-                  <li>• &quot;ek aur floor add karo&quot; / &quot;kitna kharcha?&quot;</li>
+                  <li>• &quot;make the kitchen 2 feet bigger&quot;</li>
+                  <li>• &quot;make the bedroom 12x10&quot;</li>
+                  <li>• &quot;add a bathroom&quot;</li>
+                  <li>• &quot;put the main door on the east side&quot;</li>
+                  <li>• &quot;Jaipur sand colour&quot; / &quot;show the house&quot;</li>
+                  <li>• &quot;ek aur floor add karo&quot; / &quot;what is the cost?&quot;</li>
                 </ul>
               </div>
               <div className="border-t border-white/10 pt-3">

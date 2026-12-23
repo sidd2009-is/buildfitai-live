@@ -68,7 +68,7 @@ const BENTO_FEATURES = [
   {
     icon: MessageSquareText,
     title: "AI Chat in English",
-    desc: 'Speak or type naturally — "kitchen bada karo 2 feet" or "ghar dikhao" — right beside your live 3D house with instant before → after chips and 3D snapshots.',
+    desc: 'Speak or type naturally — "make the kitchen 2 feet bigger" or "show the house" — right beside your live 3D house with instant before → after chips and 3D snapshots.',
     href: "/studio?mode=chat",
     span: "lg:col-span-7",
     bg: "linear-gradient(145deg, rgba(93,80,198,0.34) 0%, rgba(45,212,191,0.16) 55%, rgba(18,15,40,0.86) 100%)",
@@ -80,7 +80,7 @@ const BENTO_FEATURES = [
   {
     icon: Layers,
     title: "2D Editor",
-    desc: "Drag rooms, pull corner handles, and slide doors with live ft-in labels & red overlap checks.",
+    desc: "Drag rooms, pull corner handles, and slide doors with live ft-in labels & calm overlap checks.",
     href: "/studio?mode=edit",
     span: "lg:col-span-5",
     bg: "linear-gradient(145deg, rgba(164,156,224,0.28) 0%, rgba(78,57,103,0.26) 55%, rgba(18,15,40,0.88) 100%)",
@@ -463,7 +463,7 @@ export function LandingExperience() {
                 Calm, real 2D CAD floor planning synced live with 3D and English voice chat — free ₹0 in your browser.
               </p>
               <p className="mt-1.5 text-sm font-medium text-[#CC9CBA]">
-                Apna ghar 2D me banao, English me bolo, live 3D me dekho.
+                Build in 2D, speak in English, and see it live in 3D.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -757,7 +757,7 @@ export function LandingExperience() {
                 ) : (
                   <p className="text-xs text-[#E3DEFB]/85 max-w-md leading-relaxed">
                     Opens Studio with English chat &amp; voice ready beside 3D — try{" "}
-                    <span className="font-mono text-[#5EEAD4]">&quot;kitchen bada karo 2 feet&quot;</span>{" "}
+                    <span className="font-mono text-[#5EEAD4]">&quot;make the kitchen 2 feet bigger&quot;</span>{" "}
                     (offline rule engine, ₹0).
                   </p>
                 )}
@@ -861,7 +861,7 @@ export function LandingExperience() {
                   Simple Cost Estimate
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">
-                  Kitna kharcha? Quick planning range.
+                  What will it cost? A quick planning range.
                 </h2>
                 <p className="mt-2.5 text-sm text-[#B3ADD0] leading-relaxed">
                   Adjust the overall ₹/sq ft rate for this{" "}

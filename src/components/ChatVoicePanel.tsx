@@ -47,14 +47,14 @@ declare global {
 }
 
 export const QUICK_PROMPTS = [
-  "ghar dikhao",
-  "kitchen bada karo 2 feet",
-  "bedroom 12x10 karo",
-  "ek bathroom add karo",
-  "pooja room hatao",
-  "main door east side lagao",
+  "show the house",
+  "make the kitchen 2 feet bigger",
+  "make the bedroom 12x10",
+  "add a bathroom",
+  "remove the pooja room",
+  "put the main door on the east side",
   "Jaipur sand colour",
-  "kitna kharcha?",
+  "what is the cost?",
 ];
 
 export interface UseStudioChatOptions {
@@ -74,7 +74,7 @@ export function useStudioChat({
     {
       id: "welcome",
       role: "assistant",
-      text: 'Apna ghar Hinglish ya English me edit karo! Try "kitchen bada karo 2 feet", "ek bathroom add karo", "Jaipur sand colour", ya "ghar dikhao".',
+      text: 'Edit your home in English by chat or voice! Try "make the kitchen 2 feet bigger", "add a bathroom", "Jaipur sand colour", ya "show the house".',
       badge: "Offline Rules",
     },
   ]);
@@ -416,7 +416,7 @@ export function ChatComposerBar({ chat, className = "" }: ChatComposerBarProps) 
             type="button"
             onClick={() => void chat.sendMessage(q)}
             className={`shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-medium transition cursor-pointer whitespace-nowrap ${
-              q === "ghar dikhao"
+              q === "show the house"
                 ? "bg-teal-400/15 border-teal-400/40 text-teal-200 hover:bg-teal-400 hover:text-slate-950"
                 : "bg-white/5 hover:bg-white/12 border-white/10 text-slate-300 hover:text-white"
             }`}
@@ -438,7 +438,7 @@ export function ChatComposerBar({ chat, className = "" }: ChatComposerBarProps) 
           type="text"
           value={chat.input}
           onChange={(e) => chat.setInput(e.target.value)}
-          placeholder='Try "ghar dikhao" or "kitchen bada"'
+          placeholder='Try "show the house" or "make the kitchen bigger"'
           className="flex-1 min-w-0 rounded-xl border border-white/15 bg-[#070A0F] focus:bg-[#0A101B] px-3 py-2 text-xs text-white placeholder:text-slate-500 outline-none focus:border-teal-400 transition"
           enterKeyHint="send"
         />
