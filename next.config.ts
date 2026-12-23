@@ -1,9 +1,15 @@
 import type { NextConfig } from "next";
 
+const basePath = process.env.PAGES_BASE_PATH || "";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Static export keeps hosting free on Cloudflare Pages and GitHub Pages.
+  output: "export",
+  trailingSlash: true,
+  ...(basePath ? { basePath } : {}),
+  images: {
+    unoptimized: true,
+  },
   turbopack: {
     rules: {
       "*.css": {
