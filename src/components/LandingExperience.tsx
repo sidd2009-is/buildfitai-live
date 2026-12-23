@@ -67,7 +67,7 @@ const HERO_PRESETS = PRESETS.filter((p) =>
 const BENTO_FEATURES = [
   {
     icon: MessageSquareText,
-    title: "AI Chat in Hinglish",
+    title: "AI Chat in English",
     desc: 'Speak or type naturally — "kitchen bada karo 2 feet" or "ghar dikhao" — right beside your live 3D house with instant before → after chips and 3D snapshots.',
     href: "/studio?mode=chat",
     span: "lg:col-span-7",
@@ -142,7 +142,7 @@ const BENTO_FEATURES = [
 const FAQS = [
   {
     q: "Is BuildFitAI really free (₹0)?",
-    a: "Yes — ₹0 to design in 2D/3D, use Hinglish offline chat and voice, calculate a simple BOQ estimate, save projects locally, and export PNG/PDF plans.",
+    a: "Yes — ₹0 to design in 2D/3D, use English offline chat and voice, calculate a simple BOQ estimate, save projects locally, and export PNG/PDF plans.",
   },
   {
     q: "How does the floor plan upload card work?",
@@ -154,7 +154,7 @@ const FAQS = [
   },
   {
     q: "Does chat + voice work on mobile without login?",
-    a: "Yes. On mobile Studio, your live 3D house and Hinglish chat stay side-by-side in both View and Edit modes with the voice mic and input bar directly below — zero sign-up needed.",
+    a: "Yes. On mobile Studio, your live 3D house and English chat stay side-by-side in both View and Edit modes with the voice mic and input bar directly below — zero sign-up needed.",
   },
 ];
 
@@ -460,10 +460,10 @@ export function LandingExperience() {
               </h1>
 
               <p className="mt-5 text-base sm:text-lg text-[#E3DEFB]/82 max-w-xl mx-auto leading-relaxed">
-                Calm, real 2D CAD floor planning synced live with 3D and Hinglish voice chat — free ₹0 in your browser.
+                Calm, real 2D CAD floor planning synced live with 3D and English voice chat — free ₹0 in your browser.
               </p>
               <p className="mt-1.5 text-sm font-medium text-[#CC9CBA]">
-                Apna ghar 2D me banao, Hinglish me bolo, live 3D me dekho.
+                Apna ghar 2D me banao, English me bolo, live 3D me dekho.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -756,7 +756,7 @@ export function LandingExperience() {
                   </div>
                 ) : (
                   <p className="text-xs text-[#E3DEFB]/85 max-w-md leading-relaxed">
-                    Opens Studio with Hinglish chat &amp; voice ready beside 3D — try{" "}
+                    Opens Studio with English chat &amp; voice ready beside 3D — try{" "}
                     <span className="font-mono text-[#5EEAD4]">&quot;kitchen bada karo 2 feet&quot;</span>{" "}
                     (offline rule engine, ₹0).
                   </p>
@@ -777,7 +777,19 @@ export function LandingExperience() {
         </section>
 
         {/* Mixed-Size Glassmorphism Bento Grid Feature Cards */}
-        <section id="features" className="scroll-mt-24 py-16 sm:py-24 bg-[var(--bg)] border-b border-[var(--line)]">
+        <section id="templates" className="mx-auto max-w-6xl px-5 py-16">
+<h2 className="font-display text-3xl font-bold text-white">Start from a template</h2>
+<p className="mt-3 max-w-2xl text-slate-300">Pick a ready-made home, open it in Studio, then reshape rooms, walls and finishes with chat or voice. Every template uses the same cost tiers as the estimator below.</p>
+<div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+{PRESETS.map((p) => (
+<a key={p.id} href={`studio/?preset=${p.id}`} className="rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:border-teal-300/50 hover:bg-white/10">
+<span className="text-xs font-semibold uppercase tracking-widest text-teal-300">Template</span>
+<span className="mt-2 block font-display text-lg font-semibold text-white">{p.label}</span>
+<span className="mt-2 block text-sm text-slate-300">Open in Studio, edit in 2D, walk through in 3D and check the cost.</span>
+<span className="mt-4 block text-sm font-semibold text-teal-200">Use this template →</span>
+</a>))}
+</div></section>
+<section id="features" className="scroll-mt-24 py-16 sm:py-24 bg-[var(--bg)] border-b border-[var(--line)]">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-xl mx-auto text-center mb-12">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A49CE0] mb-2">
@@ -828,53 +840,11 @@ export function LandingExperience() {
         </section>
 
         {/* How it works (3 glass steps) */}
-        <section id="how-it-works" className="scroll-mt-24 py-16 sm:py-22 bg-[#0B0918] border-b border-[var(--line)]">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-xl mx-auto text-center mb-11">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#CC9CBA] mb-2">
-                How it works
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">
-                From plot idea to shareable plan in 3 steps
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {[
-                {
-                  num: "01",
-                  title: "Pick a preset or trace a photo",
-                  desc: "Start with 1BHK, 2BHK, 3BHK, Duplex (G+1), or upload a floor plan photo to trace locally over it.",
-                },
-                {
-                  num: "02",
-                  title: "Edit live with 2D, Hinglish & voice",
-                  desc: "Drag room edges, slide doors on walls, or talk in Hinglish — your 3D house stays live beside chat.",
-                },
-                {
-                  num: "03",
-                  title: "Estimate & export cleanly",
-                  desc: "Check a simple editable cost estimate and 11-item BOQ, then download PNG, print PDF, or share.",
-                },
-              ].map((step) => (
-                <div key={step.num} className="glass-panel rounded-3xl p-7">
-                  <span className="inline-flex rounded-full bg-[#A49CE0]/16 border border-[#A49CE0]/35 px-3 py-1 font-mono text-[11px] font-bold text-[#E3DEFB]">
-                    {step.num}
-                  </span>
-                  <h3 className="mt-4 font-display text-xl font-semibold text-white tracking-[-0.02em]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-[#B3ADD0] leading-relaxed">
-                    {step.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Sample Plan & Simple Overall Cost Estimate — Bento Glass Card (NO city-wise rates) */}
-        <section id="cost-estimate" className="scroll-mt-24 py-16 sm:py-22 bg-[var(--bg)] border-b border-[var(--line)] overflow-x-clip">
+        <section id="how-it-works" className="mx-auto max-w-6xl px-5 py-16">
+<h2 className="font-display text-3xl font-bold text-white">How it works</h2>
+<p className="mt-3 max-w-2xl text-slate-300">One calm workflow from first sketch to a costed design: Upload → 2D Edit → 3D View → Chat/Voice → Cost → Save/Export.</p>
+<ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><li className="rounded-2xl border border-white/10 bg-white/5 p-5"><span className="text-xs font-bold text-teal-300">Step 1</span><h3 className="mt-2 font-display text-lg font-semibold text-white">Upload</h3><p className="mt-2 text-sm text-slate-300">Add a floor-plan image or start from a template.</p></li><li className="rounded-2xl border border-white/10 bg-white/5 p-5"><span className="text-xs font-bold text-teal-300">Step 2</span><h3 className="mt-2 font-display text-lg font-semibold text-white">2D Edit</h3><p className="mt-2 text-sm text-slate-300">Move rooms and walls on the flat plan until the layout fits.</p></li><li className="rounded-2xl border border-white/10 bg-white/5 p-5"><span className="text-xs font-bold text-teal-300">Step 3</span><h3 className="mt-2 font-display text-lg font-semibold text-white">3D View</h3><p className="mt-2 text-sm text-slate-300">See the same plan as a walkable 3D home.</p></li><li className="rounded-2xl border border-white/10 bg-white/5 p-5"><span className="text-xs font-bold text-teal-300">Step 4</span><h3 className="mt-2 font-display text-lg font-semibold text-white">Chat / Voice</h3><p className="mt-2 text-sm text-slate-300">Ask for changes by typing or speaking, beside the 3D view.</p></li><li className="rounded-2xl border border-white/10 bg-white/5 p-5"><span className="text-xs font-bold text-teal-300">Step 5</span><h3 className="mt-2 font-display text-lg font-semibold text-white">Cost</h3><p className="mt-2 text-sm text-slate-300">Check a clear estimate from one set of finish tiers.</p></li><li className="rounded-2xl border border-white/10 bg-white/5 p-5"><span className="text-xs font-bold text-teal-300">Step 6</span><h3 className="mt-2 font-display text-lg font-semibold text-white">Save / Export</h3><p className="mt-2 text-sm text-slate-300">Save in your browser and export a report to share.</p></li></ol></section>
+<section id="cost-estimate" className="scroll-mt-24 py-16 sm:py-22 bg-[var(--bg)] border-b border-[var(--line)] overflow-x-clip">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="min-w-0 lg:col-span-6 rounded-3xl border border-[#A49CE0]/22 bg-[#0E1024] p-3.5 sm:p-5 shadow-[0_24px_70px_-28px_rgba(93,80,198,0.45)]">
               <FloorPlan2D
@@ -1035,7 +1005,7 @@ export function LandingExperience() {
             </a>
           </div>
         </div>
-      </footer>
+      <p className="mx-auto max-w-6xl px-5 pb-8 text-sm text-slate-400">Sign-in: this preview needs no account and has no fake sign-in. Your designs stay in this browser until accounts launch.</p></footer>
     </div>
   );
 }

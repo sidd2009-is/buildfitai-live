@@ -134,6 +134,7 @@ export function StudioWorkspace() {
   const [hydrated, setHydrated] = useState(false);
 
   const [studioMode, setStudioMode] = useState<StudioMode>("edit");
+const [workflowStep,setWorkflowStep]=useState(3); const goStep=(n:number)=>{const v=Math.min(6,Math.max(1,n)); setWorkflowStep(v); setStudioMode(v===2?'edit':'view');};
   const [activeFloorIdx, setActiveFloorIdx] = useState<number>(0);
   const [peelUpperFloors, setPeelUpperFloors] = useState<boolean>(false);
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>("living");
@@ -751,7 +752,7 @@ export function StudioWorkspace() {
             }}
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border cursor-pointer transition ${
               errorCount > 0
-                ? "bg-red-500/20 border-red-400/50 text-red-200"
+                ? "bg-amber-500/20 border-amber-400/50 text-amber-200"
                 : issues.length > 0
                   ? "bg-amber-500/20 border-amber-400/50 text-amber-200"
                   : "bg-teal-400/15 border-teal-400/40 text-teal-300"
@@ -811,6 +812,15 @@ export function StudioWorkspace() {
           </button>
         </div>
       </header>
+<nav aria-label="Workflow progress" className="shrink-0 border-b border-white/10 bg-black/30 px-3 py-2">
+<div className="mx-auto flex max-w-6xl items-center gap-2">
+<button type="button" onClick={()=>goStep(workflowStep-1)} disabled={workflowStep===1} className="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-40">Back</button>
+<ol className="flex flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] sm:text-xs">
+{['Upload','2D Edit','3D View','Chat / Voice','Cost','Save / Export'].map((label,i)=>(<li key={label} aria-current={workflowStep===i+1?'step':undefined} className={workflowStep===i+1?'font-bold text-teal-300':'text-slate-400'}>{i+1}. {label}</li>))}
+</ol>
+<button type="button" onClick={()=>goStep(workflowStep+1)} disabled={workflowStep===6} className="rounded-lg bg-teal-400 px-3 py-1.5 text-xs font-bold text-slate-950 disabled:opacity-40">Next</button>
+</div><div className="mx-auto mt-2 h-1 max-w-6xl rounded bg-white/10"><div className="h-1 rounded bg-teal-300 transition-all" style={{width:`${(workflowStep/6)*100}%`}} /></div></nav>
+
 
       {/* Neural4D/Krea-style Studio Body: [ Left Icon Rail ] + [ Main Responsive CSS Grid ] */}
       <div className="flex-1 min-h-0 flex">
@@ -1231,7 +1241,7 @@ export function StudioWorkspace() {
                           <button
                             type="button"
                             onClick={() => handleDeleteRoom(selectedRoom.id)}
-                            className="inline-flex items-center gap-1 text-[11px] text-red-400 hover:text-red-300 cursor-pointer"
+                            className="inline-flex items-center gap-1 text-[11px] text-amber-400 hover:text-amber-200 cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                             <span>Remove</span>
@@ -1304,7 +1314,7 @@ export function StudioWorkspace() {
                               </select>
                               <input type="number" step={0.5} value={door.pos} onChange={(e) => handleUpdateOpening(selectedRoom, "doors", di, { pos: Number(e.target.value) })} className="col-span-4 rounded border border-white/12 bg-[#131B2A] text-white px-1.5 py-1 font-mono" aria-label="Door offset" />
                               <input type="number" step={0.5} value={door.w} onChange={(e) => handleUpdateOpening(selectedRoom, "doors", di, { w: Number(e.target.value) })} className="col-span-3 rounded border border-white/12 bg-[#131B2A] text-white px-1.5 py-1 font-mono" aria-label="Door width" />
-                              <button type="button" onClick={() => handleDeleteOpening(selectedRoom, "doors", di)} className="col-span-2 flex justify-center text-slate-400 hover:text-red-400 cursor-pointer" aria-label="Delete door">
+                              <button type="button" onClick={() => handleDeleteOpening(selectedRoom, "doors", di)} className="col-span-2 flex justify-center text-slate-400 hover:text-amber-400 cursor-pointer" aria-label="Delete door">
                                 <X className="w-3.5 h-3.5" />
                               </button>
                             </div>
@@ -1327,7 +1337,7 @@ export function StudioWorkspace() {
                               </select>
                               <input type="number" step={0.5} value={win.pos} onChange={(e) => handleUpdateOpening(selectedRoom, "windows", wi, { pos: Number(e.target.value) })} className="col-span-4 rounded border border-white/12 bg-[#131B2A] text-white px-1.5 py-1 font-mono" aria-label="Window offset" />
                               <input type="number" step={0.5} value={win.w} onChange={(e) => handleUpdateOpening(selectedRoom, "windows", wi, { w: Number(e.target.value) })} className="col-span-3 rounded border border-white/12 bg-[#131B2A] text-white px-1.5 py-1 font-mono" aria-label="Window width" />
-                              <button type="button" onClick={() => handleDeleteOpening(selectedRoom, "windows", wi)} className="col-span-2 flex justify-center text-slate-400 hover:text-red-400 cursor-pointer" aria-label="Delete window">
+                              <button type="button" onClick={() => handleDeleteOpening(selectedRoom, "windows", wi)} className="col-span-2 flex justify-center text-slate-400 hover:text-amber-400 cursor-pointer" aria-label="Delete window">
                                 <X className="w-3.5 h-3.5" />
                               </button>
                             </div>
@@ -1349,7 +1359,7 @@ export function StudioWorkspace() {
                           + Floor
                         </button>
                         {scene.floors.length > 1 && (
-                          <button type="button" onClick={handleRemoveTopFloor} className="text-[11px] text-red-400 cursor-pointer">
+                          <button type="button" onClick={handleRemoveTopFloor} className="text-[11px] text-amber-400 cursor-pointer">
                             − Top
                           </button>
                         )}
@@ -1481,7 +1491,7 @@ export function StudioWorkspace() {
                             }}
                             className={`w-full text-left flex items-start gap-2 rounded-xl p-2.5 text-xs border cursor-pointer ${
                               issue.level === "error"
-                                ? "bg-red-500/15 border-red-400/40 text-red-200"
+                                ? "bg-amber-500/15 border-amber-400/40 text-amber-200"
                                 : "bg-amber-500/15 border-amber-400/40 text-amber-200"
                             }`}
                           >
@@ -1724,7 +1734,7 @@ export function StudioWorkspace() {
                         <button type="button" onClick={() => { setSavedDesigns(duplicateSavedDesign(d.id)); setToast(`Duplicated "${d.name}".`); }} title="Duplicate" aria-label={`Duplicate ${d.name}`} className="hover:text-white cursor-pointer">
                           <Copy className="w-3.5 h-3.5" />
                         </button>
-                        <button type="button" onClick={() => { setSavedDesigns(deleteNamedDesign(d.id)); setToast(`Deleted "${d.name}".`); }} title="Delete" aria-label={`Delete ${d.name}`} className="hover:text-red-400 cursor-pointer">
+                        <button type="button" onClick={() => { setSavedDesigns(deleteNamedDesign(d.id)); setToast(`Deleted "${d.name}".`); }} title="Delete" aria-label={`Delete ${d.name}`} className="hover:text-amber-400 cursor-pointer">
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
