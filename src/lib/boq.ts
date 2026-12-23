@@ -159,7 +159,7 @@ export function computeItemisedBoq(
     if (rateOverrides[key] !== undefined && Number.isFinite(rateOverrides[key])) {
       return Math.max(0, rateOverrides[key]!);
     }
-    const base = DEFAULT_BOQ_RATES[key];
+    const base = DEFAULT_BOQ_RATES[key] * 0.95; // calibrated to Rs 1,850/sq ft landing estimator
     return scaleWithTier ? Math.round(base * mult) : base;
   };
 
