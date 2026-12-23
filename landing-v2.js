@@ -50,12 +50,12 @@ function/**/house(stage){
 var/**/T=window.THREE;if(!T)return;
 var/**/renderer=new/**/T.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;stage.prepend(renderer.domElement);
 var/**/scene=new/**/T.Scene();scene.fog=new/**/T.Fog(0x05060d,24,46);
-var/**/cam=new/**/T.PerspectiveCamera(38,1,.1,100);cam.position.set(12.5,7.6,14.5);
+var/**/cam=new/**/T.PerspectiveCamera(38,1,.1,100);cam.position.set(15.5,9.5,18);
 scene.add(new/**/T.AmbientLight(0x8ea2ff,.55));
 var/**/moon=new/**/T.DirectionalLight(0xcfe4ff,1.15);moon.position.set(-8,14,7);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);scene.add(moon);
 var/**/warm=new/**/T.PointLight(0xffb45e,0,22);warm.position.set(0,3.4,4.5);scene.add(warm);
 var/**/poolLight=new/**/T.PointLight(0x38bdf8,0,14);poolLight.position.set(4.6,.8,5.4);scene.add(poolLight);
-var/**/M={stone:new/**/T.MeshStandardMaterial({color:0x2a2d36,roughness:.9}),white:new/**/T.MeshStandardMaterial({color:0xf3ead9,roughness:.65}),dark:new/**/T.MeshStandardMaterial({color:0x171a21,roughness:.55,metalness:.25}),wood:new/**/T.MeshStandardMaterial({color:0x9a5a2e,roughness:.7}),wood2:new/**/T.MeshStandardMaterial({color:0xc47b3a,roughness:.65}),roof:new/**/T.MeshStandardMaterial({color:0x11131a,roughness:.4,metalness:.35}),glass:new/**/T.MeshStandardMaterial({color:0x9fd8ff,roughness:.08,metalness:.1,transparent:true,opacity:.42,emissive:0x1d4e6b,emissiveIntensity:.55}),pool:new/**/T.MeshStandardMaterial({color:0x0ea5e9,roughness:.15,transparent:true,opacity:.82,emissive:0x0369a1,emissiveIntensity:.7}),leaf:new/**/T.MeshStandardMaterial({color:0x14532d,roughness:.9}),trunk:new/**/T.MeshStandardMaterial({color:0x4a2f1d,roughness:.9}),glow:new/**/T.MeshStandardMaterial({color:0xffc978,emissive:0xff9d2e,emissiveIntensity:2.4,transparent:true,opacity:0})};
+var/**/M={stone:new/**/T.MeshStandardMaterial({color:0x2a2d36,roughness:.9}),white:new/**/T.MeshStandardMaterial({color:0xf3ead9,roughness:.65}),dark:new/**/T.MeshStandardMaterial({color:0x171a21,roughness:.55,metalness:.25}),wood:new/**/T.MeshStandardMaterial({color:0x9a5a2e,roughness:.7}),wood2:new/**/T.MeshStandardMaterial({color:0xc47b3a,roughness:.65}),roof:new/**/T.MeshStandardMaterial({color:0x11131a,roughness:.4,metalness:.35}),glass:new/**/T.MeshStandardMaterial({color:0x6fa8c9,roughness:.08,metalness:.1,transparent:true,opacity:.30,emissive:0x14384d,emissiveIntensity:.35}),pool:new/**/T.MeshStandardMaterial({color:0x0ea5e9,roughness:.15,transparent:true,opacity:.82,emissive:0x0369a1,emissiveIntensity:.7}),leaf:new/**/T.MeshStandardMaterial({color:0x0f3d2e,roughness:.9}),trunk:new/**/T.MeshStandardMaterial({color:0x4a2f1d,roughness:.9}),glow:new/**/T.MeshStandardMaterial({color:0xffc978,emissive:0xff9d2e,emissiveIntensity:2.4,transparent:true,opacity:0})};
 var/**/root=new/**/T.Group();scene.add(root);var/**/parts=[];
 function/**/add(mesh,t0,t1,mode){mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData={t0:t0,t1:t1,mode:mode||'rise',y:mesh.position.y};root.add(mesh);parts.push(mesh);return/**/mesh}
 function/**/box(w,h,d,x,y,z,mat,t0,t1,mode){var/**/g=new/**/T.BoxGeometry(w,h,d);if((mode||'rise')==='rise')g.translate(0,h/2,0);var/**/m=new/**/T.Mesh(g,mat);m.position.set(x,(mode||'rise')==='rise'?y:y+h/2,z);return/**/add(m,t0,t1,mode)}
@@ -83,7 +83,7 @@ for(var/**/mj=0;mj<5;mj++)box(.07,2.05,.13,-3.75+mj*1.28,3.95,2.23,M.dark,.78,.9
 box(7.2,.09,.09,-1.15,6.18,2.72,M.glow,.86,.98,'fade');box(4.3,.09,.09,2.9,5.88,2.42,M.glow,.88,1,'fade');
 box(4.7,.07,.07,-2.55,3.36,2.42,M.glow,.88,1,'fade');
 [[-5.6,4.5],[5.9,4.2],[-5.9,-2.6],[6.1,-3]].forEach(function(p){cyl(.07,.85,p[0],.05,p[1],M.dark,.8,.92);var/**/s=new/**/T.Mesh(new/**/T.SphereGeometry(.17,18,14),M.glow);s.position.set(p[0],1.02,p[1]);add(s,.88,1,'fade')});
-[[-6.6,2.8,1.25],[6.8,1.4,1.5],[-6.2,-3.4,1],[6.6,-3.8,1.2]].forEach(function(p){cyl(.13,1.5,p[0],0,p[1],M.trunk,.55,.75);var/**/c=new/**/T.Mesh(new/**/T.SphereGeometry(p[2],22,16),M.leaf);c.position.set(p[0],2.15,p[1]);c.scale.y=1.25;add(c,.62,.85,'fade')});
+[[-6.9,2.8,.85],[7,1.2,1],[-6.5,-3.4,.75],[6.9,-3.8,.85]].forEach(function(p){cyl(.13,1.5,p[0],0,p[1],M.trunk,.55,.75);var/**/c=new/**/T.Mesh(new/**/T.SphereGeometry(p[2],22,16),M.leaf);c.position.set(p[0],2.15,p[1]);c.scale.y=1.25;add(c,.62,.85,'fade')});
 var/**/names=[[0,'FOUNDATION'],[.18,'WALLS RISING'],[.52,'ROOF SLABS'],[.68,'GLASS + WINDOWS'],[.86,'LIGHTS ON']];
 var/**/fill=document.getElementById('bf-fill'),pct=document.getElementById('bf-pct'),nm=document.getElementById('bf-stage-name');
 var/**/mx=0,my=0;stage.addEventListener('pointermove',function(e){var/**/r=stage.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
@@ -101,7 +101,7 @@ else{m.scale.setScalar(.92+.08*e);m.position.y=u.y}
 });
 var/**/lit=ease(clamp((p-.84)/.16));M.glow.opacity=lit;warm.intensity=lit*2.1;poolLight.intensity=.35+lit*1.1;
 root.rotation.y=-.22+p*.42+mx*.22+Math.sin(t/2600)*.025;root.position.y=Math.sin(t/1800)*.05;
-cam.position.y=7.6-my*1.4+p*.7;cam.lookAt(0,2.35,0);
+cam.position.y=9.5-my*1.4+p*.7;cam.lookAt(0,2.35,0);
 if(fill){fill.style.width=(p*100)+'%';pct.textContent=Math.round(p*100)+'%';var/**/cur=names[0][1];names.forEach(function(n){if(p>=n[0])cur=n[1]});nm.textContent=cur}
 renderer.render(scene,cam);
 })(0);
