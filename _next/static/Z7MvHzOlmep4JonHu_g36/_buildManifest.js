@@ -3,7 +3,7 @@ self.__BUILD_MANIFEST = {
     "afterFiles": [],
     "beforeFiles": [
       {
-        "source": "/.//_next/:path+",
+        "source": "/sidd2009-is/buildfitai-live/preview/_next/:path+",
         "destination": "/_next/:path+"
       }
     ],
