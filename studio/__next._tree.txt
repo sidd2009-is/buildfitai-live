@@ -6,4 +6,4 @@
 :HL["https://raw.githack.com/sidd2009-is/buildfitai-live/preview/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"studio","h":96,"c":"$Q2"}]]
-0:{"b":"RUETM1szBYBE1qQuonp8O","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"bhm_zXDp6LE484vUNDBaT","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
